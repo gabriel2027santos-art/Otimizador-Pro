@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NichoSmart Optimizer</title>
+    <style>
+        body { background: #121212; color: white; font-family: sans-serif; text-align: center; padding: 20px; }
+        .circle { width: 150px; height: 150px; border-radius: 50%; border: 8px solid #00ff88; margin: 20px auto; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 0 20px #00ff88; }
+        button { background: #00ff88; border: none; padding: 15px 30px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 80%; margin: 10px 0; }
+        button:active { transform: scale(0.95); }
+        .log { font-size: 12px; color: #888; margin-top: 20px; text-align: left; height: 100px; overflow-y: auto; background: #1e1e1e; padding: 10px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Otimizador Pro</h2>
+    <div class="circle" id="status">Ready</div>
+
+    <button onclick="optimizarCelular()">OTIMIZAR CELULAR</button>
+    <button onclick="modoGaming()" style="background: #ff4444; color: white;">MODO GAMING (FPS BOOST)</button>
+
+    <div class="log" id="logConsole">Aguardando comando...</div>
+
+    <script>
+        function log(msg) {
+            const console = document.getElementById('logConsole');
+            console.innerHTML += `<br>> ${msg}`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        async function optimizarCelular() {
+            document.getElementById('status').innerText = "...";
+            log("Iniciando limpeza de cache...");
+            
+            // Simulação de limpeza de arquivos temporários
+            setTimeout(() => {
+                log("Limpando arquivos .tmp e .log...");
+                log("Encerrando processos inúteis...");
+                document.getElementById('status').innerText = "100%";
+                log("Sistema Otimizado com sucesso!");
+                alert("Otimização concluída!");
+            }, 2000);
+        }
+
+        function modoGaming() {
+            log("Ativando Modo Gaming...");
+            log("Priorizando CPU para o jogo...");
+            log("Limpando memória RAM ativa...");
+            // Aqui entraria a lógica de Plugins do Capacitor para gerenciar o sistema
+            alert("Modo Gaming Ativado! Abra seu jogo agora.");
+        }
+    </script>
+</body>
+</html>
